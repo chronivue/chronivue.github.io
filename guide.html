@@ -62,7 +62,7 @@
   details { border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin:10px 0; }
   summary { cursor:pointer; font-weight:600; }
   details p { color:var(--sub); margin:8px 0 0; }
-  .shots { display:flex; gap:14px; overflow-x:auto; padding:4px 2px 10px; margin:4px 0 16px; scroll-snap-type:x mandatory; }
+  .shots-unused { display:flex; gap:14px; overflow-x:auto; padding:4px 2px 10px; margin:4px 0 16px; scroll-snap-type:x mandatory; }
   .shots figure { margin:0; flex:0 0 220px; scroll-snap-align:start; }
   .shots img { width:100%; height:auto; display:block; border-radius:16px; border:1px solid var(--line); cursor:zoom-in; }
   .shots figcaption { font-size:13px; color:var(--sub); text-align:center; margin-top:6px; }
@@ -78,6 +78,7 @@
   .q a { font-size:14px; display:inline-block; margin-top:8px; }
   .howto { display:grid; grid-template-columns:260px 1fr; gap:24px; align-items:start; margin:18px 0 26px; scroll-margin-top:12px; }
   .howto.small { grid-template-columns:200px 1fr; }
+  .howto.set { grid-template-columns:320px 1fr; }
   .ph { margin:0; border-radius:22px; padding:6px; background:#0B1020; box-shadow:0 0 0 1px var(--line), 0 18px 40px -18px rgba(11,16,32,.5); }
   .ph img { width:100%; height:auto; display:block; border-radius:17px; cursor:zoom-in; }
   .legend h4 { margin:0 0 10px; font-size:17px; }
@@ -88,10 +89,27 @@
         background:#FF6B35; color:#fff; font-weight:800; font-size:14px; display:grid; place-items:center; box-shadow:0 0 0 2px #fff; }
   @media (max-width:700px) {
     .quick { grid-template-columns:1fr; }
-    .howto, .howto.small { grid-template-columns:1fr; }
+    .howto, .howto.small, .howto.set { grid-template-columns:1fr; }
     .ph { max-width:300px; margin:0 auto; }
     .howto.small .ph { max-width:260px; }
   }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:18px 0 26px; scroll-margin-top:84px; }
+  .pair .ph { max-width:260px; margin:0 auto 14px; }
+  .howto, .pair { scroll-margin-top:84px; }
+  .topic { scroll-margin-top:76px; }
+  .tocbar { position:sticky; top:0; z-index:5; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+            margin:0 -16px; padding:10px 16px; border-bottom:1px solid transparent; transition:border-color .2s; }
+  .tocbar.stuck { border-bottom-color:var(--line); }
+  .tocbar .chips { margin:0; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+  .tocbar .chips::-webkit-scrollbar { display:none; }
+  .tocbar .chips a { white-space:nowrap; }
+  .chips a.on { background:linear-gradient(135deg,#00E5C3,#3CC8F5); color:#0B1020; font-weight:600; }
+  .new { display:inline-block; font-size:11px; font-weight:800; letter-spacing:.5px; background:#FF6B35; color:#fff; border-radius:6px; padding:2px 7px; margin-left:8px; vertical-align:middle; }
+  .totop { position:fixed; right:18px; bottom:18px; width:48px; height:48px; border-radius:50%; border:0; cursor:pointer; z-index:6;
+           background:linear-gradient(135deg,#00E5C3,#3CC8F5); color:#0B1020; font-size:22px; font-weight:800; box-shadow:0 10px 24px -8px rgba(0,0,0,.45);
+           opacity:0; transform:translateY(12px); pointer-events:none; transition:opacity .25s, transform .25s; }
+  .totop.on { opacity:1; transform:none; pointer-events:auto; }
+  @media (max-width:700px) { .pair { grid-template-columns:1fr; } }
   .hide { display:none !important; }
   footer { border-top:1px solid var(--line); margin-top:32px; padding:28px 0 40px; color:var(--sub); font-size:14px; }
   footer .row { display:flex; flex-wrap:wrap; gap:18px; justify-content:space-between; }
@@ -134,6 +152,8 @@
     <h1>How to use ChroniVue</h1>
     <p class="lead">Every screen and setting, explained in plain words. Search for what you need or jump to a topic.</p>
     <input id="q" type="search" placeholder="Search the guide (e.g. map, PDF, folder)" aria-label="Search the guide" autocomplete="off">
+  </div>
+  <div class="tocbar" id="tocbar">
     <div class="chips" id="toc">
       <a href="#start">Getting started</a>
       <a href="#quick">Quick how-to</a>
@@ -146,8 +166,8 @@
       <a href="#files">Where files are saved</a>
       <a href="#faq">Problems &amp; answers</a>
     </div>
-    <p id="none" class="none" hidden>Nothing found. Try another word, or <a href="mailto:chronivue.support@gmail.com">ask us</a>.</p>
   </div>
+  <p id="none" class="none" hidden>Nothing found. Try another word, or <a href="mailto:chronivue.support@gmail.com">ask us</a>.</p>
 
   <section class="topic" id="start">
     <h2><span class="num">1</span>Getting started</h2>
@@ -177,6 +197,10 @@
       <div class="q"><h3>Share, print or delete many photos</h3><div class="path"><span>Gallery button</span> <i>›</i> <span>All photos</span> <i>›</i> <span>Press and hold a photo</span></div><a href="#s-view3">See picture ↓</a></div>
       <div class="q"><h3>Find where a photo is saved</h3><div class="path"><span>Gallery button</span> <i>›</i> <span>ⓘ Details</span> <i>›</i> <span>Saved in</span></div><a href="#s-view4">See picture ↓</a></div>
       <div class="q"><h3>Print a photo</h3><div class="path"><span>Gallery button</span> <i>›</i> <span>Print</span></div><a href="#s-view5">See picture ↓</a></div>
+      <div class="q"><h3>Record a video with the stamp</h3><div class="path"><span>Camera screen</span> <i>›</i> <span>Video</span> <i>›</i> <span>Shutter</span></div><a href="#s-video">See picture ↓</a></div>
+      <div class="q"><h3>Take a before / after photo</h3><div class="path"><span>Camera screen</span> <i>›</i> <span>Compare button</span> <i>›</i> <span>Pick a photo</span></div><a href="#s-compare">See picture ↓</a></div>
+      <div class="q"><h3>Read a QR code</h3><div class="path"><span>Camera screen</span> <i>›</i> <span>Scan</span> <i>›</i> <span>QR code</span></div><a href="#s-qr">See picture ↓</a></div>
+      <div class="q"><h3>Change the app language or dark mode</h3><div class="path"><span>⚙ Settings</span> <i>›</i> <span>🌐 / ◐ at the top</span></div><a href="#s-look">See picture ↓</a></div>
       <div class="q"><h3>Make a PDF of several photos</h3><div class="path"><span>All photos</span> <i>›</i> <span>Select</span> <i>›</i> <span>Save as PDF</span></div><a href="#s-view3">See picture ↓</a></div>
     </div>
     <p class="tip">The ⚙ Settings button is at the top right of the camera screen. You can also tap <b>Settings</b> in the bottom bar.</p>
@@ -184,7 +208,7 @@
 
   <section class="topic" id="camera">
     <h2><span class="num">2</span>Camera screen</h2>
-        <div class="howto" id="s-cam">
+    <div class="howto" id="s-cam">
       <figure class="ph"><img src="img/guide/cam-overview.webp" alt="Camera screen with numbered buttons" width="720" height="1470" loading="lazy"></figure>
       <div class="legend"><h4>Buttons on the camera screen</h4><ol><li><b>Flash</b> Tap to switch: Off → Auto → On → Flashlight (light stays on).</li><li><b>Frame size</b> 3:4, 9:16 or Full screen.</li><li><b>Settings</b> Opens all settings.</li><li><b>Brightness (exposure)</b> Make the picture lighter or darker before you shoot.</li><li><b>Zoom</b> Shows the zoom level. Tap it to change the zoom.</li><li><b>Photo · Video · Scan</b> Choose what you want to do.</li><li><b>Gallery</b> Opens the photo viewer with your newest photo, right away.</li><li><b>Shutter</b> Takes the photo, or starts and stops a video.</li><li><b>Switch camera</b> Front or back camera.</li></ol></div>
     </div>
@@ -196,20 +220,21 @@
       <figure class="ph"><img src="img/guide/cam-buttons.webp" alt="Quick buttons on the camera screen" width="720" height="1120" loading="lazy"></figure>
       <div class="legend"><h4>Quick buttons (turn them on in Settings › Main screen)</h4><ol><li><b>Timer</b> Tap to choose Off, 3, 5 or 10 seconds.</li><li><b>Custom text</b> Change the stamp text right from the camera.</li><li><b>Tag</b> Pick a tag like Before or After.</li><li><b>Before/after compare</b> Line up a new photo with an earlier one.</li><li><b>Screen lock</b> Locks the screen. Press and hold to unlock.</li><li><b>Project</b> Shows the active project. Tap to change it.</li></ol></div>
     </div>
-<div class="shots">
-      <figure><img src="img/camera.webp" alt="Camera screen with date, location, map and QR stamp" width="540" height="960" loading="lazy"><figcaption>Photo mode with stamp, map, QR and compass</figcaption></figure>
-      <figure><img src="img/video.webp" alt="Recording a video with live watermark" width="540" height="960" loading="lazy"><figcaption>Video: the stamp is added while recording</figcaption></figure>
+<div id="s-video" class="howto">
+      <figure class="ph"><img src="img/guide/video-rec.webp" alt="Recording a video with the stamp" width="720" height="1470" loading="lazy"></figure>
+      <div class="legend"><h4>Record a video</h4><ol><li><b>Flash</b> Turn the light on or off while recording.</li><li><b>Recording time</b> Shows how long you have been recording.</li><li><b>Pause</b> Pause and continue in the same video.</li><li><b>Stop</b> Stops recording. The stamp is already in the video, so it is ready at once.</li><li><b>Snapshot</b> Takes a stamped photo while the video keeps recording.</li></ol></div>
+    </div>
+    <div id="s-compare" class="howto">
+      <figure class="ph"><img src="img/guide/compare.webp" alt="Before and after compare" width="720" height="1470" loading="lazy"></figure>
+      <div class="legend"><h4>Before / after compare</h4><ol><li><b>Compare button</b> Tap it and pick an earlier photo. It shows faintly over the camera.</li><li><b>Opacity</b> Slide to make the old photo stronger or fainter, then line up and shoot.</li><li><b>Close</b> Hides the old photo.</li></ol></div>
+    </div>
+    <div id="s-tags" class="pair">
+      <div class="cell"><figure class="ph"><img src="img/guide/tags.webp" alt="Edit tags dialog" width="720" height="1120" loading="lazy"></figure><div class="legend"><h4>Tags</h4><ol><li><b>Tag button</b> Pick a tag like Before, After or Site A for the next photos.</li><li><b>Edit tags</b> Type one tag on each line, then OK.</li></ol></div></div>
+      <div class="cell"><figure class="ph"><img src="img/guide/custom-text.webp" alt="Custom text dialog" width="720" height="1120" loading="lazy"></figure><div class="legend"><h4>Custom text</h4><ol><li><b>Custom text button</b> Change the text on the stamp right from the camera.</li><li><b>Up to 3 lines</b> For example a site name or job number.</li></ol></div></div>
     </div>
     <div class="opts">
-      <div class="opt"><h3>Photo · Video · Scan</h3><p>Tap the mode names above the shutter to switch between photos, video and the document scanner.</p></div>
-      <div class="opt"><h3>Flash</h3><p>Tap the flash icon to cycle: <b>Off → Auto → On → Flashlight</b>. Flashlight keeps the light on while you frame and take photos.</p></div>
-      <div class="opt"><h3>Frame size</h3><p>Choose <b>3:4</b>, <b>9:16</b> or <b>Full</b> screen. The stamp moves with the frame, so it always sits inside the photo.</p></div>
-      <div class="opt"><h3>Switch camera</h3><p>Use the switch button, or double-tap the preview if <i>Double-tap to switch camera</i> is on.</p></div>
-      <div class="opt"><h3>Gallery button</h3><p>Shows your latest photo or video. Tap it to open the file. After quick shooting it waits until every photo is saved.</p></div>
       <div class="opt"><h3>Compass</h3><p>Shows the direction you face. Press and hold the compass to change its look, position, size and opacity.</p></div>
-      <div class="opt"><h3>Quick buttons</h3><p>Optional buttons for project, before/after compare, self-timer, custom text, tag and screen lock. Turn them on in <b>Settings → Main screen</b>.</p></div>
-      <div class="opt"><h3>Screen lock</h3><p>Locks the touch screen so nothing is pressed by accident, for example while recording in a pocket. Press and hold the lock to unlock.</p></div>
-      <div class="opt"><h3>Video</h3><p>The stamp is added while you record, so the video is ready the moment you stop. Turn on <i>Background recording</i> to keep recording with the screen off.</p></div>
+      <div class="opt"><h3>Background recording</h3><p>Turn on <i>Background recording</i> in <b>Settings › Quality &amp; video</b> to keep recording with the screen off.</p></div>
     </div>
   </section>
 
@@ -245,47 +270,41 @@
 
   <section class="topic" id="scanner">
     <h2><span class="num">4</span>Document scanner</h2>
-        <div id="s-scan1" class="howto">
+    <p class="muted">Choose <b>Scan</b> on the camera screen (turn on <i>Scan tab</i> in Settings if you don't see it). Scan up to 200 pages, then save one PDF.</p>
+    <div id="s-scan1" class="howto">
       <figure class="ph"><img src="img/guide/scan-camera.webp" alt="Document scanner camera" width="720" height="1470" loading="lazy"></figure>
       <div class="legend"><h4>Scan a page</h4><ol><li><b>Close</b> Leave the scanner.</li><li><b>Auto / Manual</b> Auto takes the photo by itself when you hold steady. Manual waits for the button.</li><li><b>Flashlight</b> Turns the light on for dark rooms.</li><li><b>Page frame</b> The green frame snaps to the four corners of the page.</li><li><b>Document / QR code</b> Switch between scanning pages and reading QR codes.</li><li><b>Gallery</b> Scan a photo that is already on your phone.</li><li><b>Capture</b> Takes the page (in Manual mode).</li></ol></div>
     </div>
     <div id="s-scan2" class="howto">
       <figure class="ph"><img src="img/guide/scan-pages.webp" alt="Review scanned pages" width="720" height="1460" loading="lazy"></figure>
-      <div class="legend"><h4>Check and fix pages</h4><ol><li><b>Back</b> Return to the camera to scan more.</li><li><b>Filters</b> Original, Auto, Vivid, Natural, Grayscale, B&amp;W. Swipe to see all.</li><li><b>Crop</b> Move the corners again.</li><li><b>Rotate</b> Turn the page 90°.</li><li><b>Delete</b> Remove this page.</li><li><b>Add page</b> Scan another page (up to 200).</li><li><b>Save</b> Go to the save screen.</li></ol></div>
+      <div class="legend"><h4>Check and fix pages</h4><ol><li><b>Back</b> Return to the camera to scan more.</li><li><b>Previous page</b> Tap the arrow or swipe.</li><li><b>Next page</b> Page 2 of 3 shows where you are.</li><li><b>Filters</b> Original, Auto, Vivid, Natural, Grayscale, B&amp;W. Swipe to see all.</li><li><b>Crop</b> Move the corners again.</li><li><b>Rotate</b> Turn the page 90°.</li><li><b>Delete</b> Remove this page.</li><li><b>Add page</b> Scan another page (up to 200).</li><li><b>Save</b> Go to the save screen.</li></ol></div>
     </div>
     <div id="s-scan3" class="howto">
       <figure class="ph"><img src="img/guide/scan-save.webp" alt="Save scan dialog" width="720" height="1120" loading="lazy"></figure>
-      <div class="legend"><h4>Save as PDF or images</h4><ol><li><b>File name</b> Type a name, or keep the automatic one.</li><li><b>Save as</b> Images, PDF or Both.</li><li><b>Watermark strip</b> Adds date, time and location below each page, without covering any text.</li><li><b>Save</b> PDFs go to Download/ChroniVue.</li></ol></div>
+      <div class="legend"><h4>Save as PDF or images</h4><ol><li><b>Pages</b> Small previews of every page.</li><li><b>File name</b> Type a name, or keep the automatic one.</li><li><b>Save as</b> Images, PDF or Both.</li><li><b>Watermark strip</b> Adds date, time and location below each page, without covering any text.</li><li><b>Save</b> PDFs go to Download/ChroniVue.</li></ol></div>
     </div>
-<div class="shots">
-      <figure><img src="img/scanner.webp" alt="Document scanner finding page corners" width="540" height="960" loading="lazy"><figcaption>The frame snaps to the page, then it becomes a clean PDF</figcaption></figure>
+<div id="s-scan4" class="pair">
+      <div class="cell"><figure class="ph"><img src="img/guide/scan-saved.webp" alt="Scan saved message" width="720" height="480" loading="lazy"></figure><div class="legend"><h4>After saving</h4><ol><li><b>Share</b> Send the PDF right away.</li><li><b>Open</b> Open the PDF to check it.</li></ol></div></div>
+      <div class="cell"><figure class="ph"><img src="img/guide/scan-pdf.webp" alt="Scanned PDF open in a PDF app" width="720" height="1470" loading="lazy"></figure><div class="legend"><h4>Your PDF</h4><ol><li><b>Pages</b> Every page in one file, in the order you scanned. With <i>Copyable text</i> on, you can search and copy the words.</li></ol></div></div>
     </div>
-    <ol class="steps">
-      <li><b>Open Scan.</b> Choose <b>Scan</b> on the camera screen. Turn on <i>Scan tab</i> in Settings if you don't see it.</li>
-      <li><b>Point at the page.</b> A frame snaps to the four corners. In <b>Auto</b> mode the photo is taken by itself once you hold steady; in <b>Manual</b> mode press the button. Tap Auto / Manual to switch.</li>
-      <li><b>Adjust corners.</b> Drag any corner to the page edge if needed, or choose <b>Full image</b>. Then tap <b>Next</b>.</li>
-      <li><b>Add more pages.</b> Keep scanning, up to 200 pages. You can also scan photos from your gallery.</li>
-      <li><b>Review.</b> For each page you can crop again, rotate, delete or pick a filter: <b>Auto, Original, Vivid, Natural, Gray, B&amp;W</b>. New pages use the last filter you chose.</li>
-      <li><b>Save.</b> Tap <b>Done</b>, enter a file name and choose <b>Images</b>, <b>PDF</b> or <b>Both</b>.</li>
-    </ol>
-    <div class="opts">
-      <div class="opt"><h3>Watermark strip</h3><p>Adds the date, time and location as a strip <i>below</i> each page, so no text on the paper is covered.</p></div>
-      <div class="opt"><h3>Copyable text in PDF</h3><p>Reads English (Latin) text on your phone, so you can search and copy text in the PDF. Works without internet.</p></div>
+    <div id="s-scanset" class="howto set">
+      <figure class="ph"><img src="img/guide/set-scanner.webp" alt="Document scanner settings" width="720" height="730" loading="lazy"></figure>
+      <div class="legend"><h4>Scanner settings (Settings › Document scanner)</h4><ol><li><b>Scan tab</b> Shows Scan next to Photo and Video on the camera screen.</li><li><b>Watermark strip</b> On by default for new scans if you turn it on here.</li><li><b>Save scans as</b> Images, PDF or Both.</li><li><b>Copyable text in PDF</b> Reads English text on the phone (no internet), so you can search and copy it in the PDF.</li></ol></div>
     </div>
-    <p class="tip">Tip: good light and a dark surface under white paper give the fastest, cleanest corner detection.</p>
+    <p class="tip">Tip: good light and a page on a darker table give the fastest, cleanest corner detection. You can always drag the corners by hand.</p>
   </section>
 
   <section class="topic" id="qr">
     <h2><span class="num">5</span>QR code reader</h2>
-    <div class="shots">
-      <figure><img src="img/qr-reader.webp" alt="Reading a QR code" width="540" height="960" loading="lazy"><figcaption>A scanned QR code with Open, Copy and Share</figcaption></figure>
+    <div id="s-qr" class="howto">
+      <figure class="ph"><img src="img/guide/qr-result.webp" alt="A QR code read by ChroniVue" width="720" height="1470" loading="lazy"></figure>
+      <div class="legend"><h4>Read a QR code</h4><ol><li><b>Point the camera</b> In Scan, choose <i>QR code</i>. The green corners find the code by themselves. You can also pick a photo from the gallery.</li><li><b>Type</b> What the code holds: website, phone number, email, Wi-Fi, location or text.</li><li><b>Content</b> The full text or link, so you can check it first.</li><li><b>Open</b> Opens the website, call, email or map. Nothing opens without your tap.</li><li><b>Copy</b> Copies the text, for example a Wi-Fi password.</li><li><b>Share</b> Sends it to another app.</li></ol></div>
     </div>
-    <p>In Scan mode, choose <b>QR code</b> and point the camera at a code, or pick a photo from the gallery. ChroniVue shows what the code holds and lets you open a website, call a number, send an email, copy a Wi-Fi password, open a location, copy or share. It never opens a link without asking you.</p>
   </section>
 
   <section class="topic" id="projects">
     <h2><span class="num">6</span>Projects &amp; PDF reports</h2>
-        <div id="s-proj1" class="howto">
+    <div id="s-proj1" class="howto">
       <figure class="ph"><img src="img/guide/project-pick.webp" alt="Choose a project on the camera screen" width="720" height="1120" loading="lazy"></figure>
       <div class="legend"><h4>Choose a project from the camera</h4><ol><li><b>Project button</b> Tap “No project” at the top of the camera screen. (Turn on <i>Project button</i> in Settings › Main screen first.)</li><li><b>Pick</b> Choose a project, make a new one, or manage your projects.</li></ol></div>
     </div>
@@ -293,13 +312,13 @@
       <figure class="ph"><img src="img/guide/projects.webp" alt="Projects page" width="720" height="890" loading="lazy"></figure>
       <div class="legend"><h4>Create a project</h4><ol><li><b>Active project</b> Shows which project is in use and its folder.</li><li><b>New project</b> Tap to make a new one.</li><li><b>Name</b> Type a name like “Site A” and tap Create. Photos now go to its own folder.</li></ol></div>
     </div>
-<div class="shots">
-      <figure><img src="img/report.webp" alt="PDF report screen" width="540" height="960" loading="lazy"><figcaption>PDF report: choose project, period and layout</figcaption></figure>
+<div id="s-report" class="howto small">
+      <figure class="ph"><img src="img/report.webp" alt="PDF report screen" width="540" height="960" loading="lazy"></figure>
+      <div class="legend"><h4>PDF report (Settings › Projects &amp; reports › PDF report)</h4><ol><li><b>Project</b> Choose a project, or all photos.</li><li><b>Period</b> Today, this week, or your own dates.</li><li><b>Layout</b> 1, 2 or 4 photos on each page.</li><li><b>Create PDF</b> Every photo comes with its time, location and address. Saved in Download/ChroniVue, ready to open or share.</li></ol></div>
     </div>
-    <div class="opts">
-      <div class="opt"><h3>Projects</h3><p>Create a project for each job or site in <b>Settings → Projects &amp; reports</b>. Photos and videos of the active project are saved in its own folder, and each project keeps its own tags and custom text. Deleting a project never deletes photos.</p></div>
-      <div class="opt"><h3>PDF report</h3><p>Turn your photos into one PDF with the time, location and address of each photo. Choose a project, tag or period, a layout and a title, then share it. Saved in Download/ChroniVue.</p></div>
-      <div class="opt"><h3>Before / after</h3><p>Turn on the compare button, pick an earlier photo, and line up the new one with the faint overlay.</p></div>
+    <div id="s-projset" class="howto set">
+      <figure class="ph"><img src="img/guide/set-projects.webp" alt="Projects and reports settings" width="720" height="490" loading="lazy"></figure>
+      <div class="legend"><h4>Where to find them</h4><ol><li><b>Projects</b> Make, rename or switch projects. Each project keeps its own folder, tags and custom text. Deleting a project never deletes photos.</li><li><b>PDF report</b> Opens the report screen above.</li></ol></div>
     </div>
   </section>
 
@@ -309,6 +328,11 @@
     <div id="s-menu" class="howto">
       <figure class="ph"><img src="img/guide/set-menu.webp" alt="Settings menu" width="720" height="1460" loading="lazy"></figure>
       <div class="legend"><h4>The Settings page</h4><ol><li><b>Search settings</b> Type any word, like “map” or “quality”.</li><li><b>Light / dark mode</b> System default, Light or Dark.</li><li><b>App language</b> 12 languages, or Automatic (phone language).</li><li><b>Settings groups</b> Tap a group to open it.</li><li><b>Bottom bar</b> Go to Camera, Settings or Gallery.</li></ol></div>
+    </div>
+
+    <div id="s-look" class="pair">
+      <div class="cell"><figure class="ph"><img src="img/guide/theme.webp" alt="App color mode" width="720" height="1470" loading="lazy"></figure><div class="legend"><h4>Light or dark</h4><ol><li><b>App color mode</b> Tap ◐ at the top of Settings: System default, Light or Dark.</li></ol></div></div>
+      <div class="cell"><figure class="ph"><img src="img/guide/language.webp" alt="App language" width="720" height="1470" loading="lazy"></figure><div class="legend"><h4>App language</h4><ol><li><b>12 languages</b> Tap 🌐 at the top of Settings. <i>Automatic</i> follows your phone language.</li></ol></div></div>
     </div>
 
     <h3 class="sub">Watermark</h3>
@@ -377,11 +401,15 @@
     </div>
 
     <h3 class="sub">Files &amp; about</h3>
-    <div class="opts">
-      <div class="opt"><h3>Save folder</h3><p>DCIM/Camera, DCIM/ChroniVue or your own folder inside DCIM.</p></div>
-      <div class="opt"><h3>Reset all settings</h3><p>Returns every setting to default. Projects and photos are kept.</p></div>
-      <div class="opt"><h3>Feedback &amp; share</h3><p>Send us a problem or idea by email, or share ChroniVue with a link or QR code.</p></div>
+    <div id="s-files" class="howto set">
+      <figure class="ph"><img src="img/guide/set-files.webp" alt="Files settings" width="720" height="530" loading="lazy"></figure>
+      <div class="legend"><h4>Files</h4><ol><li><b>Save folder</b> DCIM/Camera, DCIM/ChroniVue or your own folder inside DCIM.</li><li><b>File name prefix</b> The start of every file name, for example ChroniVue_20261128_101532.jpg.</li></ol></div>
     </div>
+    <div id="s-about" class="howto set">
+      <figure class="ph"><img src="img/guide/set-about.webp" alt="About settings" width="720" height="810" loading="lazy"></figure>
+      <div class="legend"><h4>About</h4><ol><li><b>Send feedback</b> Tell us about a problem or an idea by email.</li><li><b>About ChroniVue</b> Version and what is new.</li><li><b>Share ChroniVue</b> Send the link, or show a QR code to a friend.</li><li><b>Privacy policy</b> What the app does with your data (it stays on your phone).</li><li><b>Open-source licenses</b> The free software used in the app.</li></ol></div>
+    </div>
+    <p class="tip">Need a fresh start? <b>Settings › Reset all settings</b> returns every setting to default. Your photos and projects are kept.</p>
   </section>
 
   <section class="topic" id="files">
@@ -422,17 +450,37 @@
   </div>
 </footer>
 <div class="zoom" id="zoom"><img alt=""></div>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
 <script>
 (function () {
   var z = document.getElementById('zoom'), zi = z.querySelector('img');
-  document.querySelectorAll('.shots img, .ph img').forEach(function (im) { im.addEventListener('click', function () { zi.src = im.src; zi.alt = im.alt; z.classList.add('on'); }); });
+  document.querySelectorAll('.ph img').forEach(function (im) { im.addEventListener('click', function () { zi.src = im.src; zi.alt = im.alt; z.classList.add('on'); }); });
   z.addEventListener('click', function () { z.classList.remove('on'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') z.classList.remove('on'); });
+  var top = document.getElementById('totop'), bar = document.getElementById('tocbar');
+  top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var cur = null;
+  function onScroll() {
+    var y = window.scrollY;
+    top.classList.toggle('on', y > 700);
+    bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= 0 && y > 50);
+    var on = null;
+    secs.forEach(function (s, i) { if (s && !s.classList.contains('hide') && s.getBoundingClientRect().top < 120) on = i; });
+    if (on !== cur) {
+      cur = on;
+      links.forEach(function (a, i) { a.classList.toggle('on', i === on); });
+      if (on !== null) { var a = links[on], c = a.parentNode; c.scrollTo({ left: a.offsetLeft - c.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' }); }
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   var q = document.getElementById('q'), none = document.getElementById('none');
   var topics = Array.prototype.slice.call(document.querySelectorAll('.topic'));
   q.addEventListener('input', function () {
     var t = q.value.trim().toLowerCase(), any = false;
     topics.forEach(function (sec) {
-      var items = sec.querySelectorAll('.opt, .steps li, details, tr, p.tip, h3.sub, .shots figure, .howto, .q');
+      var items = sec.querySelectorAll('.opt, .steps li, details, tr, p.tip, h3.sub, .howto, .pair, .q, p.muted');
       var secHit = !t || sec.querySelector('h2').textContent.toLowerCase().indexOf(t) >= 0;
       var hits = 0;
       items.forEach(function (el) {
