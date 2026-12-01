@@ -110,6 +110,15 @@
            opacity:0; transform:translateY(12px); pointer-events:none; transition:opacity .25s, transform .25s; }
   .totop.on { opacity:1; transform:none; pointer-events:auto; }
   @media (max-width:700px) { .pair { grid-template-columns:1fr; } }
+  .gpscol { list-style:none; margin:14px 0 0; padding:0; display:grid; gap:8px; }
+  .gpscol li { display:flex; align-items:center; gap:10px; font-size:15px; color:var(--sub); }
+  .gpscol li b { color:var(--text); min-width:118px; }
+  .legend .gpscol li { padding:0; counter-increment:none; }
+  .legend .gpscol li::before { content:none; display:none; }
+  .dot { width:14px; height:14px; border-radius:50%; flex:none; box-shadow:0 0 0 3px rgba(0,0,0,.08); }
+  .dot.g { background:#22C55E; } .dot.y { background:#F5B83D; } .dot.s { background:#B8BFD6; animation:blink 1.5s infinite; } .dot.r { background:#EF4444; }
+  @keyframes blink { 50% { opacity:.25; } }
+  @media (prefers-reduced-motion: reduce) { .dot.s { animation:none; } }
   .hide { display:none !important; }
   footer { border-top:1px solid var(--line); margin-top:32px; padding:28px 0 40px; color:var(--sub); font-size:14px; }
   footer .row { display:flex; flex-wrap:wrap; gap:18px; justify-content:space-between; }
@@ -143,7 +152,8 @@
       <a href="./#features">Features</a>
       <a class="on keep" href="guide.html">Guide</a>
       <a href="privacy-policy.html">Privacy</a>
-      <a class="keep" href="mailto:chronivue.support@gmail.com">Contact</a>
+      <a href="mailto:chronivue.support@gmail.com">Contact</a>
+      <a class="keep" href="https://play.google.com/store/apps/details?id=com.ridoy.chronivue" rel="noopener">Get the app</a>
     </nav>
   </header>
 
@@ -202,6 +212,9 @@
       <div class="q"><h3>Take a before / after photo</h3><div class="path"><span>Camera screen</span> <i>›</i> <span>Compare button</span> <i>›</i> <span>Pick a photo</span></div><a href="#s-compare">See picture ↓</a></div>
       <div class="q"><h3>Read a QR code</h3><div class="path"><span>Camera screen</span> <i>›</i> <span>Scan</span> <i>›</i> <span>QR code</span></div><a href="#s-qr">See picture ↓</a></div>
       <div class="q"><h3>Change the app language or dark mode</h3><div class="path"><span>⚙ Settings</span> <i>›</i> <span>🌐 / ◐ at the top</span></div><a href="#s-look">See picture ↓</a></div>
+      <div class="q"><h3>Take photos with the volume buttons</h3><div class="path"><span>⚙ Settings</span> <i>›</i> <span>Camera</span> <i>›</i> <span>Volume buttons take photos</span></div><a href="#s-cam2">See picture ↓</a></div>
+      <div class="q"><h3>Check the GPS</h3><div class="path"><span>Camera screen</span> <i>›</i> <span>● GPS next to the zoom</span></div><a href="#s-gps">See picture ↓</a></div>
+      <div class="q"><h3>Open the guide from the app</h3><div class="path"><span>⚙ Settings</span> <i>›</i> <span>About</span> <i>›</i> <span>Help &amp; guide</span></div><a href="#s-help">See picture ↓</a></div>
       <div class="q"><h3>Make a PDF of several photos</h3><div class="path"><span>All photos</span> <i>›</i> <span>Select</span> <i>›</i> <span>Save as PDF</span></div><a href="#s-view3">See picture ↓</a></div>
     </div>
     <p class="tip">The ⚙ Settings button is at the top right of the camera screen. You can also tap <b>Settings</b> in the bottom bar.</p>
@@ -211,7 +224,27 @@
     <h2><span class="num">2</span>Camera screen</h2>
     <div class="howto" id="s-cam">
       <figure class="ph"><img src="img/guide/cam-overview.webp" alt="Camera screen with numbered buttons" width="720" height="1470" loading="lazy"></figure>
-      <div class="legend"><h4>Buttons on the camera screen</h4><ol><li><b>Flash</b> Tap to switch: Off → Auto → On → Flashlight (light stays on).</li><li><b>Frame size</b> 3:4, 9:16 or Full screen.</li><li><b>Settings</b> Opens all settings.</li><li><b>Brightness (exposure)</b> Make the picture lighter or darker before you shoot.</li><li><b>Zoom</b> Shows the zoom level. Tap it to change the zoom.</li><li><b>Photo · Video · Scan</b> Choose what you want to do.</li><li><b>Gallery</b> Opens the photo viewer with your newest photo, right away.</li><li><b>Shutter</b> Takes the photo, or starts and stops a video.</li><li><b>Switch camera</b> Front or back camera.</li></ol></div>
+      <div class="legend"><h4>Buttons on the camera screen</h4><ol><li><b>Flash</b> Tap to switch: Off → Auto → On → Flashlight (light stays on).</li><li><b>Frame size</b> 3:4, 9:16 or Full screen.</li><li><b>Settings</b> Opens all settings.</li><li><b>Brightness (exposure)</b> Make the picture lighter or darker before you shoot.</li><li><b>Zoom</b> Shows the zoom level. Tap it to change the zoom.</li><li><b>GPS</b> Location status. The color tells you if the location is ready (see <a href="#s-gps">GPS status</a>). Tap it for details.</li><li><b>Photo · Video · Scan</b> Choose what you want to do.</li><li><b>Gallery</b> Opens the photo viewer with your newest photo, right away.</li><li><b>Shutter</b> Takes the photo, or starts and stops a video. The <b>volume buttons</b> do the same.</li><li><b>Switch camera</b> Front or back camera.</li></ol></div>
+    </div>
+    <div class="howto" id="s-gps">
+      <figure class="ph"><img src="img/guide/gps-off.webp" alt="GPS status dot and location message" width="720" height="1470" loading="lazy"></figure>
+      <div class="legend"><h4>GPS status <span class="new">NEW</span></h4>
+        <p class="muted">The small GPS button next to the zoom shows if the place can be printed on your photo. It is only on the screen, never on the photo.</p>
+        <ul class="gpscol">
+          <li><span class="dot g"></span><b>Green</b> Location ready and exact (about ±10 m or better).</li>
+          <li><span class="dot y"></span><b>Yellow</b> Location found, but less exact. It gets better in a few seconds outdoors.</li>
+          <li><span class="dot s"></span><b>Grey, blinking</b> Searching for satellites.</li>
+          <li><span class="dot r"></span><b>Red</b> Phone location is off, or ChroniVue may not use it.</li>
+        </ul>
+        <ol style="margin-top:16px"><li><b>Message</b> Appears only if the location takes long (about 6 seconds) or is off. Tap it to fix the problem with one tap.</li><li><b>GPS button</b> Tap it any time to see the satellites in use, the accuracy (± meters) and when the location was last updated.</li></ol></div>
+    </div>
+    <div class="howto small" id="s-gpscard">
+      <figure class="ph"><img src="img/guide/gps-card.webp" alt="GPS details card" width="720" height="970" loading="lazy"></figure>
+      <div class="legend"><h4>GPS details (tap the GPS button)</h4><ol><li><b>Status</b> Location ready, less exact, searching or off, in plain words.</li><li><b>Satellites</b> How many satellites are used for your location, and how many the phone can see.</li><li><b>Accuracy</b> How exact the location is, for example ±2 m.</li><li><b>Last update</b> When the location was last refreshed.</li><li><b>Phone location settings</b> Opens the phone's location settings. If the location is slow, a button to turn on Google Location Accuracy appears here too.</li></ol></div>
+    </div>
+    <div class="howto small" id="s-gpsacc">
+      <figure class="ph"><img src="img/guide/gps-accuracy.webp" alt="Turn on Location Accuracy" width="720" height="1000" loading="lazy"></figure>
+      <div class="legend"><h4>Faster location</h4><ol><li><b>Turn on</b> If the location is slow, ChroniVue offers Google's <i>Location Accuracy</i>. With it, the phone also uses Wi-Fi and mobile networks, so the place is found much faster.</li></ol></div>
     </div>
     <div class="howto small" id="s-ratio">
       <figure class="ph"><img src="img/guide/cam-ratio.webp" alt="Frame size menu open" width="720" height="1470" loading="lazy"></figure>
@@ -224,6 +257,10 @@
 <div id="s-video" class="howto">
       <figure class="ph"><img src="img/guide/video-rec.webp" alt="Recording a video with the stamp" width="720" height="1470" loading="lazy"></figure>
       <div class="legend"><h4>Record a video</h4><ol><li><b>Flash</b> Turn the light on or off while recording.</li><li><b>Recording time</b> Shows how long you have been recording.</li><li><b>Pause</b> Pause and continue in the same video.</li><li><b>Stop</b> Stops recording. The stamp is already in the video, so it is ready at once.</li><li><b>Snapshot</b> Takes a stamped photo while the video keeps recording.</li></ol></div>
+    </div>
+    <div id="s-vtimer" class="howto small">
+      <figure class="ph"><img src="img/guide/video-timer.webp" alt="Timer counting down before a video" width="720" height="1470" loading="lazy"></figure>
+      <div class="legend"><h4>Timer for video <span class="new">NEW</span></h4><ol><li><b>Timer</b> Choose 3, 5 or 10 seconds.</li><li><b>Countdown</b> Recording starts when the count ends. Handy when the phone is on a stand.</li><li><b>Shutter</b> Tap again during the countdown to cancel it. Stopping a video is always instant.</li></ol></div>
     </div>
     <div id="s-bgvideo" class="howto">
       <figure class="ph"><img src="img/guide/bg-rec.webp" alt="Recording video in the background" width="720" height="1470" loading="lazy"></figure>
@@ -276,7 +313,7 @@
     <p class="muted">Choose <b>Scan</b> on the camera screen (turn on <i>Scan tab</i> in Settings if you don't see it). Scan up to 200 pages, then save one PDF.</p>
     <div id="s-scan1" class="howto">
       <figure class="ph"><img src="img/guide/scan-camera.webp" alt="Document scanner camera" width="720" height="1470" loading="lazy"></figure>
-      <div class="legend"><h4>Scan a page</h4><ol><li><b>Close</b> Leave the scanner.</li><li><b>Auto / Manual</b> Auto takes the photo by itself when you hold steady. Manual waits for the button.</li><li><b>Flashlight</b> Turns the light on for dark rooms.</li><li><b>Page frame</b> The green frame snaps to the four corners of the page.</li><li><b>Document / QR code</b> Switch between scanning pages and reading QR codes.</li><li><b>Gallery</b> Scan a photo that is already on your phone.</li><li><b>Capture</b> Takes the page (in Manual mode).</li></ol></div>
+      <div class="legend"><h4>Scan a page</h4><ol><li><b>Close</b> Leave the scanner.</li><li><b>Auto / Manual</b> Auto takes the photo by itself when you hold steady. Manual waits for the button.</li><li><b>Flashlight</b> Turns the light on for dark rooms.</li><li><b>Page frame</b> The green frame snaps to the four corners of the page.</li><li><b>Document / QR code</b> Switch between scanning pages and reading QR codes.</li><li><b>Gallery</b> Scan a photo that is already on your phone.</li><li><b>Capture</b> Takes the page (in Manual mode). The volume buttons work too. If the phone is moving, ChroniVue waits a moment so the page is sharp.</li></ol></div>
     </div>
     <div id="s-scan2" class="howto">
       <figure class="ph"><img src="img/guide/scan-pages.webp" alt="Review scanned pages" width="720" height="1460" loading="lazy"></figure>
@@ -327,7 +364,7 @@
 
   <section class="topic" id="settings">
     <h2><span class="num">7</span>Settings, step by step</h2>
-    <p class="muted">Every picture below is from the real app. The orange numbers match the list next to it. Changes are saved at once, and the preview at the top shows how your photo will look.</p>
+    <p class="muted">Every picture below is from the real app. The orange numbers match the list next to it. Changes are saved at once, and the preview at the top shows how your photo will look. Tap <b>?</b> at the top of any Settings page to open the matching part of this guide.</p>
     <div id="s-menu" class="howto">
       <figure class="ph"><img src="img/guide/set-menu.webp" alt="Settings menu" width="720" height="1460" loading="lazy"></figure>
       <div class="legend"><h4>The Settings page</h4><ol><li><b>Search settings</b> Type any word, like “map” or “quality”.</li><li><b>Light / dark mode</b> System default, Light or Dark.</li><li><b>App language</b> 12 languages, or Automatic (phone language).</li><li><b>Settings groups</b> Tap a group to open it.</li><li><b>Bottom bar</b> Go to Camera, Settings or Gallery.</li></ol></div>
@@ -387,8 +424,8 @@
       <div class="legend"><h4>Grid, level and timer</h4><ol><li><b>Grid lines</b> A 3×3 guide for better framing.</li><li><b>Level</b> A horizon line to keep photos straight.</li><li><b>Self-timer</b> Off, 3, 5 or 10 seconds.</li><li><b>Auto capture</b> Takes photos by itself every few seconds.</li><li><b>Camera orientation</b> Auto, or lock the camera to one direction.</li></ol></div>
     </div>
     <div id="s-cam2" class="howto">
-      <figure class="ph"><img src="img/guide/camera-2.webp" alt="Camera options" width="720" height="1460" loading="lazy"></figure>
-      <div class="legend"><h4>Tap, mirror and sounds</h4><ol><li><b>Tap to take photo</b> Tap anywhere on the preview to shoot.</li><li><b>Double-tap to switch camera</b> Double-tap to flip front and back.</li><li><b>Mirror front camera photos</b> Save selfies like you see them.</li><li><b>Keep original photo</b> Also saves a copy without the stamp.</li><li><b>Sounds</b> Shutter and recording tones on or off.</li></ol></div>
+      <figure class="ph"><img src="img/guide/camera-2.webp" alt="Camera options" width="720" height="1280" loading="lazy"></figure>
+      <div class="legend"><h4>Camera options</h4><ol><li><b>Tap to take photo</b> Tap anywhere on the preview to shoot.</li><li><b>Double-tap to switch camera</b> Double-tap to flip front and back.</li><li><b>Volume buttons take photos</b> <span class="new">NEW</span> Press volume up or down to take a photo, or to start and stop a video. Works in the scanner too. Turn it off if you want the buttons to change the volume.</li><li><b>Open in the last mode</b> <span class="new">NEW</span> ChroniVue opens in Photo, Video or Scan, the way you left it.</li><li><b>Mirror front camera photos</b> Save selfies like you see them.</li><li><b>Keep original photo</b> Also saves a copy without the stamp.</li><li><b>Sounds</b> Shutter and recording tones on or off.</li><li><b>?</b> Opens this part of the guide.</li></ol></div>
     </div>
 
     <h3 class="sub">Main screen</h3>
@@ -409,8 +446,12 @@
       <div class="legend"><h4>Files</h4><ol><li><b>Save folder</b> DCIM/Camera, DCIM/ChroniVue or your own folder inside DCIM.</li><li><b>File name prefix</b> The start of every file name, for example ChroniVue_20261128_101532.jpg.</li></ol></div>
     </div>
     <div id="s-about" class="howto set">
-      <figure class="ph"><img src="img/guide/set-about.webp" alt="About settings" width="720" height="810" loading="lazy"></figure>
-      <div class="legend"><h4>About</h4><ol><li><b>Send feedback</b> Tell us about a problem or an idea by email.</li><li><b>About ChroniVue</b> Version and what is new.</li><li><b>Share ChroniVue</b> Send the link, or show a QR code to a friend.</li><li><b>Privacy policy</b> What the app does with your data (it stays on your phone).</li><li><b>Open-source licenses</b> The free software used in the app.</li></ol></div>
+      <figure class="ph"><img src="img/guide/set-about.webp" alt="About settings" width="720" height="880" loading="lazy"></figure>
+      <div class="legend"><h4>About</h4><ol><li><b>Help &amp; guide</b> <span class="new">NEW</span> Opens this guide. Pick the part you need (picture below).</li><li><b>Send feedback</b> Tell us about a problem or an idea by email.</li><li><b>About ChroniVue</b> Version and what is new.</li><li><b>Share ChroniVue</b> Send the link, or show a QR code to a friend.</li><li><b>Privacy policy</b> What the app does with your data (it stays on your phone).</li><li><b>Open-source licenses</b> The free software used in the app.</li></ol></div>
+    </div>
+    <div id="s-help" class="howto small">
+      <figure class="ph"><img src="img/guide/help-guide.webp" alt="Choose a part of the guide" width="720" height="1300" loading="lazy"></figure>
+      <div class="legend"><h4>Help &amp; guide <span class="new">NEW</span></h4><ol><li><b>Pick a part</b> Getting started, camera, video, photo viewer, scanner, QR, projects, settings, files or problems. The guide opens right at that part.</li></ol></div>
     </div>
     <p class="tip">Need a fresh start? <b>Settings › Reset all settings</b> returns every setting to default. Your photos and projects are kept.</p>
   </section>
@@ -428,7 +469,8 @@
 
   <section class="topic" id="faq">
     <h2><span class="num">9</span>Problems &amp; answers</h2>
-    <details><summary>The location is missing or wrong</summary><p>Check that phone location is on and ChroniVue has location permission (Settings → Apps → ChroniVue → Permissions). Indoors, GPS can be slow or less exact; step near a window or outside for a few seconds. The ±meters value shows how exact the fix is.</p></details>
+    <details><summary>The location is missing or wrong</summary><p>Check that phone location is on and ChroniVue has location permission (Settings → Apps → ChroniVue → Permissions). Indoors, GPS can be slow or less exact; step near a window or outside for a few seconds. The ±meters value shows how exact the fix is. The <a href="#s-gps">GPS button</a> on the camera screen shows the state by color: green = ready, yellow = less exact, grey = searching, red = location off. Turning on Google <i>Location Accuracy</i> makes it much faster.</p></details>
+    <details><summary>The volume buttons change the volume instead of taking photos</summary><p>Turn on <b>Settings › Camera › Volume buttons take photos</b>. The buttons work only while the ChroniVue camera or scanner is on screen; at other times they change the volume as usual.</p></details>
     <details><summary>The address or map doesn't show</summary><p>The address and map need internet the first time at a place. Coordinates and the QR code always work offline. Places you visited before load without data.</p></details>
     <details><summary>Will I lose my settings when I update?</summary><p>No. Updates keep your settings, brand, projects and photos. When a new version is ready, ChroniVue shows an update message; tap <b>Update now</b>.</p></details>
     <details><summary>The scanner doesn't find the corners</summary><p>Use more light, hold the phone above the page, and put the page on a surface of a different color. You can always drag the corners by hand or use Manual mode.</p></details>
