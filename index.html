@@ -39,6 +39,10 @@
   .hero { display:grid; grid-template-columns:1.2fr 1fr; gap:40px; align-items:center; padding:48px 0 56px; }
   .hero h1 { font-size:clamp(32px, 6vw, 52px); line-height:1.1; margin:0 0 16px; letter-spacing:-0.5px; }
   .hero p { color:var(--sub); font-size:18px; margin:0 0 28px; max-width:520px; }
+  /* Google Play এর আসল ব্যাজ, যেমন দেওয়া তেমনই (ছবির চারপাশে নিজস্ব ফাঁকা জায়গা আছে) */
+  .gp-badge { display:inline-block; margin:-10px 0 -10px -12px; line-height:0; }
+  .gp-badge img { height:84px; width:auto; display:block; }
+  .gp-badge:hover { filter:brightness(1.08); }
   a.badge:hover { text-decoration:none; filter:brightness(1.05); }
   .badge { display:inline-flex; align-items:center; gap:10px; padding:14px 22px; border-radius:30px; font-weight:700;
            background:linear-gradient(90deg,#00E5C3,#3CC8F5); color:#0B1020; }
@@ -125,7 +129,7 @@
       <span class="kicker">GPS timestamp camera · PDF scanner</span>
       <h1>Proof in every photo.</h1>
       <p>ChroniVue stamps the date, time, GPS location, address, map and QR code on your photos and videos, and turns paper into clean, searchable PDFs.</p>
-      <a class="badge" href="https://play.google.com/store/apps/details?id=com.ridoy.chronivue" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="#0B1020"/></svg>Download on Google Play</a>
+      <a class="gp-badge" href="https://play.google.com/store/apps/details?id=com.ridoy.chronivue&amp;pcampaignid=web_share" rel="noopener"><img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" width="646" height="250"></a>
       <a class="note" href="guide.html">How to use ChroniVue →</a>
       <ul class="facts"><li>Free</li><li>No ads</li><li>No account</li><li>Works offline</li><li>12 languages</li><li>Android 10+</li></ul>
     </div>
@@ -228,7 +232,7 @@
 
 <footer>
   <div class="wrap row">
-    <div>© 2026 ChroniVue</div>
+    <div>© 2026 ChroniVue<br><small style="opacity:.7">Google Play and the Google Play logo are trademarks of Google LLC.</small></div>
     <div>
       <a href="guide.html">Guide</a> &nbsp;·&nbsp;
       <a href="privacy-policy.html">Privacy Policy</a> &nbsp;·&nbsp;
