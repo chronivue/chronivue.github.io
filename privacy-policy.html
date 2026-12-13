@@ -38,7 +38,7 @@
 <body>
 <main>
   <h1 class="brand">Chroni<span>V</span>ue</h1>
-  <p class="meta">Privacy Policy · Effective date: November 5, 2026 · Last updated: December 4, 2026 · <a href="index.html">Home</a> · <a href="guide.html">Guide</a></p>
+  <p class="meta">Privacy Policy · Effective date: November 5, 2026 · Last updated: December 12, 2026 · <a href="index.html">Home</a> · <a href="guide.html">Guide</a></p>
 
   <section>
     <h2>Summary</h2>
@@ -53,7 +53,9 @@
       <li>For PDF reports, the time, location, address, tag and project of each photo you take are stored inside the app on your device.</li>
       <li>If you turn on the travel line on the map, your route of the last 12 hours is stored on your device and deleted when you turn the option off.</li>
       <li>QR codes are created and read on your device. Compass readings come from your phone's sensors and are not saved or sent.</li>
-      <li><strong>Recent places</strong>: to show your location as soon as you open the app, ChroniVue remembers up to 8 recent precise locations on your device, together with the identifier of the Wi-Fi router you were connected to at the time. A remembered place is only used after it matches your current location or the same Wi-Fi router. This data never leaves your device, is not included in backups, and is removed when you clear the app's data or uninstall it.</li>
+      <li><strong>Recent places</strong>: to show your location as soon as you open the app, ChroniVue remembers up to 8 recent precise locations on your device, together with the identifier of the Wi-Fi router you were connected to and the identifier of the mobile network cell (tower) your phone was using at the time. A remembered place is only used after it matches your current location, the same Wi-Fi router or the same mobile cell; in a new area it is not shown. This data never leaves your device, is not included in backups, and is removed when you clear the app's data or uninstall it.</li>
+      <li><strong>Location added shortly after a photo</strong>: if you take a photo before your location is ready, the app may add the location to that photo if it arrives within 30 seconds and you have not walked away. To know whether you moved, the app checks your phone's motion sensor for walking movement during those 30 seconds only; these readings are not saved or sent. A copy of the photo is kept inside the app for that short time and then deleted.</li>
+      <li><strong>Documents</strong>: the Documents screen lists the PDF files ChroniVue saved in Download/ChroniVue on your device. Information needed to edit your scanned PDFs later (page order, page sizes and recognized text) is stored inside the PDF file itself. "Smaller copy" files for sharing are made inside the app on your device; copies older than one day are deleted automatically.</li>
       <li><strong>Scan history</strong>: the text of the last 50 QR codes and barcodes you scan is stored inside the app on your device. It is not included in backups. You can delete single items or all of them, or turn history off, in the scan history screen.</li>
       <li><strong>Crop</strong>: so that a cropped photo always gets a complete and correct stamp, the app keeps, for your recent photos, the stamp text and the small parts of the photo under the stamp, map, compass and logo. They are stored only inside the app (up to 80 MB, less when your phone is low on space), are never shown in your gallery, and are deleted automatically when space runs out or when you delete the photo.</li>
     </ul>
@@ -64,7 +66,7 @@
     <ul>
       <li><strong>Camera</strong>: to take photos, record videos, scan documents and read QR codes.</li>
       <li><strong>Microphone</strong>: only to record sound while you record a video.</li>
-      <li><strong>Location</strong>: to print coordinates, address, altitude and speed on your photos and videos. Location is used only while the app is open on your screen. It is provided by your phone's location service (Google Play services).</li>
+      <li><strong>Location</strong>: to print coordinates, address, altitude and speed on your photos and videos. Location is used only while the app is open on your screen. It is provided by your phone's location service (Google Play services and Android's own network location).</li>
       <li><strong>Notifications and foreground service</strong>: only to show recording controls while a video records.</li>
     </ul>
     <p class="muted">You can turn off any permission at any time in your phone settings.</p>
@@ -80,7 +82,7 @@
       <li><strong>Location service</strong>: your position is provided by Google Play services, which handles location data under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</li>
       <li><strong>Text recognition and barcode reading</strong> (searchable PDF, QR and barcode scanner): text in your scans and the codes you scan are read on your device by Google ML Kit. Your images and text are not sent anywhere. The recognition model is downloaded and kept up to date by Google Play services. ML Kit may send Google diagnostic and usage information, such as device model, app version, performance metrics, error codes and a per-installation identifier that does not identify you. This information is encrypted in transit. See <a href="https://developers.google.com/ml-kit/terms">ML Kit Terms</a>.</li>
       <li><strong>Updates and ratings</strong>: ChroniVue asks Google Play whether a new version is available and may show the Google Play rating window. Updates and ratings are handled by Google Play under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>. ChroniVue does not see your rating or review.</li>
-      <li><strong>Feedback</strong>: if you choose to send feedback, your email app opens with our address. We receive only what you write and send, plus the app version, Android version and phone model added to the message, which you can delete before sending.</li>
+      <li><strong>Feedback</strong>: if you choose to send feedback, your email app opens with our address. We receive only what you write and send, plus the app version, Android version, phone model and app language added to the message, which you can delete before sending. Your location is never added.</li>
     </ul>
     <p>Like any internet request, these services can also see your device's IP address. They have their own privacy policies.</p>
   </section>
@@ -97,6 +99,7 @@
   <section>
     <h2>Important to know</h2>
     <p>The date, location, address, QR code and map are printed on the picture itself. Anyone you share the picture with can see this information.</p>
+    <p>For scanned documents, you choose whether a strip with the date, time and location is added below each page, and how much location it shows (none, area only, or full). The same information is also written in the PDF file's properties (title and subject). When you use "Share with location", the address, time and a map link are added to the message you send.</p>
   </section>
 
   <section>
