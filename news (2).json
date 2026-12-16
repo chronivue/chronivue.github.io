@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "messages": [
+    {
+      "id": "2026-12-16-1dyw",
+      "type": "offer",
+      "title": {
+        "en": "ChroniVue Pro offer",
+        "bn": "ChroniVue Pro অফার"
+      },
+      "text": {
+        "en": "No ads, no logo and your own brand on every photo. Offer ends soon.=",
+        "bn": "বিজ্ঞাপন নেই, লোগো নেই, প্রতিটা ছবিতে আপনার নিজের ব্র্যান্ড। অফার শিগগিরই শেষ।"
+      },
+      "button": "open",
+      "image": "https://chronivue.github.io/news/2026-12-16-1dyw.jpg",
+      "from": "2026-12-16",
+      "until": "2026-12-20",
+      "test_only": true
+    }
+  ]
+}
