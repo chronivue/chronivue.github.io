@@ -2,18 +2,20 @@
   "v": 1,
   "messages": [
     {
-      "id": "2026-12-16-sv4l",
+      "id": "2026-12-16-i72g",
       "type": "offer",
       "title": {
-        "en": "Use ChroniVue & Enjoy Your Work"
+        "en": "ChroniVue Pro offer",
+        "bn": "ChroniVue Pro অফার"
       },
       "text": {
-        "en": "ChroniVue is your help hand."
+        "en": "No ads, no logo and your own brand on every photo. Offer ends soon.",
+        "bn": "বিজ্ঞাপন নেই, লোগো নেই, প্রতিটা ছবিতে আপনার নিজের ব্র্যান্ড। অফার শিগগিরই শেষ।"
       },
-      "button": "link",
-      "link": "https://chronivue.github.io/get",
-      "image": "https://chronivue.github.io/?v=4",
-      "until": "2026-12-20"
+      "button": "open",
+      "image": "https://chronivue.github.io/img/news/2026-12-16-i72g.jpg",
+      "until": "2026-12-30",
+      "free_only": true
     }
   ]
 }
