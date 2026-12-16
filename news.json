@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "messages": [
+    {
+      "id": "test-2026-12-16",
+      "type": "offer",
+      "title": {
+        "en": "Test message",
+        "bn": "পরীক্ষার বার্তা"
+      },
+      "text": {
+        "en": "This is a test from ChroniVue. Tap Learn more to open the guide.",
+        "bn": "এটা ChroniVue এর একটা পরীক্ষা। গাইড খুলতে Learn more চাপুন।"
+      },
+      "button": "link",
+      "link": "https://chronivue.github.io/guide.html",
+      "image": "https://chronivue.github.io/img/og-image.jpg",
+      "until": "2026-12-20"
+    }
+  ]
+}
